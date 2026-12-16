@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>工单名称脱敏</title>
+<style>
+:root{font-family:Inter,"Microsoft YaHei","PingFang SC",system-ui,sans-serif;color:#142920;background:#f3f6f2}
+*{box-sizing:border-box}
+body{margin:0}
+main{width:min(1040px,calc(100% - 36px));margin:clamp(26px,6vw,76px) auto}
+header{margin-bottom:30px}
+h1{font-size:clamp(2rem,5vw,3.35rem);line-height:1.13;letter-spacing:-.04em;margin:0 0 12px}
+h2{font-size:1.1rem;margin:0 0 10px;overflow-wrap:anywhere}
+p{line-height:1.65;margin:0}
+.muted{color:#4a6358}
+.panel,.result{background:#fff;border:1px solid #d4dfd6;border-radius:18px;padding:clamp(18px,3vw,30px)}
+.panel{border-top:4px solid #397455}
+.drop{border:1px dashed #789d85;border-radius:12px;background:#f5faf6;text-align:center;padding:30px 14px}
+.drop.over{background:#e0f0e4;border-color:#2d6a49}
+button{font:inherit;font-weight:650;background:#214e38;color:#fff;border:1px solid transparent;border-radius:9px;padding:10px 17px;cursor:pointer}
+button:hover{background:#316548}
+button:disabled{cursor:default;opacity:.5}
+button:focus-visible,summary:focus-visible{outline:3px solid #b67718;outline-offset:4px}
+.drop p{margin-top:8px;font-size:.9rem}
+.rule{margin-top:16px;color:#4a6358;font-size:.9rem}
+#status{margin:16px 0 10px;min-height:1.4em}
+.result{margin:12px 0}
+.top{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.stats{font-size:.9rem;color:#4a6358}
+.note{background:#fff5de;color:#684915;padding:10px 12px;border-radius:7px;margin-top:14px}
+summary{cursor:pointer;font-weight:650;margin-top:15px;width:fit-content}
+.table-wrap{overflow:auto;margin-top:10px}
+table{border-collapse:collapse;width:100%;table-layout:fixed;font-size:.9rem}
+th,td{text-align:left;vertical-align:top;overflow-wrap:anywhere;padding:9px 7px;border-bottom:1px solid #e5ebe6}
+th:first-child{width:4.6em}th:last-child{width:7.5em}
+@media(max-width:520px){th:first-child{width:3.5em}th:last-child{width:4.3em}td,th{padding:7px 4px}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>工单名称脱敏</h1><p class="muted">批量去掉工单名末尾的项目名，保留括号里的原编号。</p></header>
+<section class="panel" aria-label="选择文件">
+<div class="drop" id="drop">
+<input id="input" type="file" accept=".csv,text/csv" multiple hidden>
+<button type="button" id="pick">选择 CSV 文件</button>
+<p class="muted">也可以拖入多份 CSV。文件在当前浏览器处理。</p>
+</div>
+<p class="rule">只处理工单名称列（G 列）。项目名称列（E 列）仍保留原值。</p>
+</section>
+<p id="status" class="muted" role="status"></p>
+<section id="results" aria-label="处理结果"></section>
+</main>
+<script id="core">
+"use strict";
+
+function scanCsv(source, onRow) {
+  let start = 0;
+  let index = 0;
+  let fields = [];
+  let record = 1;
+  while (index < source.length) {
+    start = index;
+    let value;
+    if (source[index] === '"') {
+      index += 1;
+      let closed = false;
+      while (index < source.length) {
+        if (source[index++] !== '"') continue;
+        if (source[index] === '"') index += 1;
+        else { closed = true; break; }
+      }
+      if (!closed || (index < source.length && !',\r\n'.includes(source[index]))) {
+        throw new Error('第 ' + record + ' 条 CSV 记录的引号格式有误。');
+      }
+      value = source.slice(start + 1, index - 1).replaceAll('""', '"');
+    } else {
+      while (index < source.length && !',\r\n'.includes(source[index])) index += 1;
+      value = source.slice(start, index);
+    }
+    fields.push({ value, start, end: index });
+    if (source[index] === ',') {
+      index += 1;
+      if (index === source.length) {
+        fields.push({ value: '', start: index, end: index });
+        onRow(fields, record);
+      }
+      continue;
+    }
+    if (source[index] === '\r') index += 1;
+    if (source[index] === '\n') index += 1;
+    onRow(fields, record++);
+    fields = [];
+  }
+}
+
+function cleanOrder(order, project, projectId) {
+  const tail = /\[([^\[\]]*)\]\s*$|【([^【】]*)】\s*$/u.exec(order);
+  const bracket = tail ? (tail[1] ?? tail[2]).trim() : '';
+  if (!order.trim() || (tail && /^\d+$/u.test(bracket) && !project)) {
+    return { kind: 'clean' };
+  }
+  if (!project) return { kind: 'review' };
+  if (tail && tail.index > 0) {
+    const parts = /^(\d+)(.*)$/us.exec(bracket);
+    if (parts) {
+      const [, id, name] = parts;
+      const lowerName = name.toLowerCase();
+      const lowerProject = project.toLowerCase();
+      const extra = name.slice(project.length);
+      const numericTail = /^(?:[-_－–—][0-9]+)+$/u.test(extra);
+      if (lowerName === lowerProject || (lowerName.startsWith(lowerProject) && numericTail)) {
+        const kind = id === projectId ? 'changed' : 'differentId';
+        return { kind, value: order.slice(0, tail.index) + '[' + id + ']' };
+      }
+      if (!name) return { kind: 'clean' };
+    }
+    return { kind: 'review' };
+  }
+  return { kind: order.toLowerCase().includes(project.toLowerCase()) ? 'review' : 'clean' };
+}
+
+function processCsv(source) {
+  const bom = source.startsWith('\uFEFF') ? '\uFEFF' : '';
+  const raw = source.slice(bom.length);
+  const stats = { total: 0, changed: 0, clean: 0, review: 0, differentId: 0 };
+  const previews = { review: [], differentId: [], changed: [] };
+  const chunks = [bom];
+  let seenHeader = false;
+  let afterPrevious = 0;
+  let columns;
+  scanCsv(raw, (fields, row) => {
+    if (fields.length === 1 && fields[0].value === '') return;
+    if (!seenHeader) {
+      if (![[3,'项目ID'],[4,'项目名称'],[6,'工单名称']].every(([i, title]) => fields[i]?.value.trim() === title)) {
+        throw new Error('请检查表头，D 列应为项目ID，E 列为项目名称，G 列为工单名称。');
+      }
+      columns = fields.length;
+      seenHeader = true;
+      return;
+    }
+    if (fields.length !== columns) throw new Error('第 ' + row + ' 条 CSV 记录的列数与表头不一致。');
+    stats.total += 1;
+    const field = fields[6];
+    const result = cleanOrder(field.value, fields[4].value.trim(), fields[3].value.trim());
+    stats[result.kind] += 1;
+    if (result.value !== undefined) {
+      const quoted = raw[field.start] === '"' || /[",\r\n]/u.test(result.value);
+      chunks.push(raw.slice(afterPrevious, field.start),
+        quoted ? '"' + result.value.replaceAll('"', '""') + '"' : result.value);
+      afterPrevious = field.end;
+    }
+    if (previews[result.kind]?.length < 8) {
+      previews[result.kind].push([row, field.value, result.value ?? field.value, result.kind]);
+    }
+  });
+  if (!seenHeader) throw new Error('CSV 文件没有表头。');
+  chunks.push(raw.slice(afterPrevious));
+  return { stats, previews: [...previews.review, ...previews.differentId, ...previews.changed], chunks };
+}
+</script>
+<script>
+"use strict";
+const drop = document.getElementById('drop');
+const picker = document.getElementById('pick');
+const input = document.getElementById('input');
+const status = document.getElementById('status');
+const results = document.getElementById('results');
+const labels = { review: '需复核', differentId: '保留原编号', changed: '已修改' };
+const count = number => new Intl.NumberFormat('zh-CN').format(number);
+let busy = false;
+
+function add(parent, type, text, className) {
+  const element = document.createElement(type);
+  if (text) element.textContent = text;
+  if (className) element.className = className;
+  parent.append(element);
+  return element;
+}
+
+async function decodeFile(file) {
+  const bytes = await file.arrayBuffer();
+  try {
+    return new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(bytes);
+  } catch {
+    return '\uFEFF' + new TextDecoder('gb18030', { fatal: true }).decode(bytes);
+  }
+}
+
+function download(file, chunks) {
+  const url = URL.createObjectURL(new Blob(chunks, { type: 'text/csv;charset=utf-8' }));
+  const anchor = document.createElement('a');
+  anchor.href = url;
+  anchor.download = file.name.replace(/\.csv$/iu, '') + '_工单名称脱敏.csv';
+  document.body.append(anchor);
+  anchor.click();
+  anchor.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 30000);
+}
+
+function showResult(card, file, data) {
+  const { stats, previews, chunks } = data;
+  const top = add(card, 'div', '', 'top');
+  const title = add(top, 'div');
+  add(title, 'h2', file.name);
+  add(title, 'p', '共 ' + count(stats.total) + ' 条 · 修改 ' +
+    count(stats.changed + stats.differentId) + ' 条 · 无需处理 ' + count(stats.clean) +
+    ' 条 · 待复核 ' + count(stats.review) + ' 条', 'stats');
+  const button = add(top, 'button', '下载脱敏 CSV');
+  button.type = 'button';
+  button.onclick = () => download(file, chunks);
+  if (stats.review) add(card, 'p', '有 ' + count(stats.review) + ' 条工单名未能匹配，下载文件中保留原值，请在交付前复核。', 'note');
+  if (stats.differentId) add(card, 'p', '有 ' + count(stats.differentId) + ' 条工单名末尾编号与 D 列不同，脱敏后保留了工单名中的原编号。', 'note');
+  if (!previews.length) return;
+  const details = add(card, 'details');
+  details.open = Boolean(stats.review || stats.differentId);
+  add(details, 'summary', '查看处理示例');
+  const table = add(add(details, 'div', '', 'table-wrap'), 'table');
+  const heading = add(add(table, 'thead'), 'tr');
+  for (const label of ['记录号','原工单名','处理后','状态']) add(heading, 'th', label).scope = 'col';
+  const rows = add(table, 'tbody');
+  for (const [row, before, after, kind] of previews) {
+    const tr = add(rows, 'tr');
+    for (const value of [String(row), before, after, labels[kind]]) add(tr, 'td', value);
+  }
+}
+
+async function handleFiles(files) {
+  if (busy || !files.length) return;
+  busy = true;
+  picker.disabled = true;
+  results.replaceChildren();
+  let done = 0;
+  for (const file of files) {
+    status.textContent = '正在处理 ' + (done + 1) + ' / ' + files.length + ' 份文件…';
+    const card = add(results, 'article', '', 'result');
+    try {
+      if (!/\.csv$/iu.test(file.name)) throw new Error('请选择 .csv 文件。');
+      const data = processCsv(await decodeFile(file));
+      showResult(card, file, data);
+    } catch (error) {
+      add(card, 'h2', file.name);
+      add(card, 'p', error.message || '无法读取文件。', 'note');
+    }
+    done += 1;
+  }
+  status.textContent = '已检查 ' + count(done) + ' 份文件。';
+  picker.disabled = false;
+  busy = false;
+}
+
+picker.onclick = () => input.click();
+input.onchange = () => {
+  const files = Array.from(input.files);
+  input.value = '';
+  handleFiles(files);
+};
+drop.ondragover = event => { event.preventDefault(); if (!busy) drop.classList.add('over'); };
+drop.ondragleave = event => { if (!drop.contains(event.relatedTarget)) drop.classList.remove('over'); };
+drop.ondrop = event => {
+  event.preventDefault();
+  drop.classList.remove('over');
+  handleFiles(Array.from(event.dataTransfer.files));
+};
+</script>
+</body>
+</html>
+
