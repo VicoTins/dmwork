@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<!-- saved from url=(0164)file:///C:/Users/vico.tian/Documents/Codex/2026-11-26/referenced-chatgpt-conversation-this-is-an/outputs/DataHub_APP_Prototype_V1.9_%E5%8F%AF%E7%BC%96%E8%BE%91.html -->
+<html lang="zh-CN"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DataHub APP 关联上传 · 可编辑原型 V1.9</title><style>
+*{box-sizing:border-box}body{margin:0;color:#20262e;background:#edf1f6;font:14px/1.6 "Microsoft YaHei",sans-serif}button,input,select{font:inherit}button{cursor:pointer;border:1px solid #d5dce7;border-radius:9px;background:white;padding:9px 14px;color:#34465e}button:disabled{opacity:.4;cursor:not-allowed}button:hover:enabled{filter:brightness(.96)}.primary{background:#3478ed;border-color:#3478ed;color:white}.danger{background:#e55151;color:white;border-color:#e55151}.link{border:0;padding:3px 6px;background:transparent;color:#2675df}.red{color:#c94343}.layout{max-width:1120px;margin:30px auto;display:grid;grid-template-columns:1fr 430px;gap:48px;padding:0 24px}.tag{display:inline-block;background:#fff0c9;color:#865200;padding:4px 11px;border-radius:6px;font-size:12px}h1{font-size:27px;line-height:1.4;margin:14px 0}h2{font-size:16px;margin:22px 0 10px}p{margin:9px 0;color:#627084}.panel{background:white;border:1px solid #dce2eb;border-radius:14px;padding:18px;margin:15px 0}.controls{display:flex;gap:8px;flex-wrap:wrap}.review{padding-left:20px;color:#526174}.review li{margin:9px 0}.small{font-size:12px;color:#778499}.phone{position:relative;border:1px solid #c5cfde;border-radius:26px;background:radial-gradient(ellipse at 0 0,#c7e4ff 0,transparent 38%),radial-gradient(ellipse at 100% 100%,#ddd7f3 0,transparent 40%),#f4f8fb;height:852px;box-shadow:0 14px 40px #243b5320;display:flex;flex-direction:column;overflow:hidden}.top{display:flex;align-items:center;justify-content:space-between;padding:23px 19px 15px}.top strong{font-size:19px}.tabs{display:flex;margin:4px 18px 13px;padding:5px;background:#dfe4e9;border-radius:30px}.tabs button{flex:1;background:transparent;border:0;border-radius:25px;padding:9px 0;color:#6a6e73}.tabs button.active{background:#a9bfd0;color:#172a39;box-shadow:inset 0 0 0 1px #92a9bb}.notice{background:#fff8e9;border:1px solid #ffd894;color:#95600b;padding:9px 12px;border-radius:10px;margin:0 18px 12px;font-size:12px}.device{margin:0 20px 10px;font-size:11px;color:#6c7e8e;display:flex;justify-content:space-between}.content{overflow:auto;flex:1;padding:0 18px 14px}.group{border:1px solid #d2d8de;border-radius:22px;background:#ffffffd9;box-shadow:0 3px 9px #1e35410a;margin-bottom:13px;overflow:hidden}.grouphead{display:flex;align-items:center;padding:15px 14px;gap:10px}.grouphead label{display:flex;align-items:center;gap:10px;flex:1;font-weight:bold}.grouphead small{display:block;font-weight:400;color:#7a8088}.grouphead button{border:0;background:transparent;padding:0 4px}.episode{border-top:1px solid #e5e9ef;padding:12px 13px}.epmain{display:flex;gap:9px;align-items:flex-start}.epinfo{flex:1;min-width:0}.name{font-weight:bold;font-size:13px;word-break:break-word}.meta{color:#78818c;font-size:11px}.actions{display:flex;justify-content:flex-end;gap:8px;margin-top:7px}.actions button{font-size:12px;padding:3px 7px}.badge{font-size:10px;border-radius:4px;background:#eaf2ff;color:#3372c4;padding:2px 5px}.badge.warn{background:#fff1da;color:#9a6300}.progress{height:5px;background:#e5eaf2;margin-top:9px;border-radius:4px;overflow:hidden}.progress span{display:block;background:#4483ec;width:46%;height:100%}input[type=checkbox]{width:19px;height:19px;accent-color:#188ef2;flex-shrink:0;margin:2px 0}.bottom{border-top:1px solid #dce3ed;background:#f5f8fce8;padding:10px 18px 16px}.selection{font-size:11px;color:#6d7989;min-height:20px}.bar{display:flex;gap:8px;margin-bottom:8px}.bar button{flex:1;font-size:12px;padding:7px 3px}.upload{width:100%;background:#bed5f2;color:#233a55;border:1px solid #a9cbef;font-weight:bold}.empty{text-align:center;padding:80px 5px;color:#8792a0}.overlay{position:absolute;inset:0;background:#15243570;z-index:5;display:flex;align-items:center;justify-content:center;padding:19px}.overlay[hidden]{display:none}.dialog{width:100%;max-height:93%;overflow:auto;background:#f8f9fd;border-radius:25px;padding:24px 22px;box-shadow:0 20px 60px #10233640}.dialog h2{font-size:21px;margin:0 0 15px}.dialog p{color:#485469;font-size:13px}.dialog .foot{display:flex;justify-content:flex-end;gap:10px;margin-top:22px}.summary{background:white;border-radius:10px;border:1px solid #e1e6ef;padding:12px;margin:10px 0}.summary strong{display:block}.summary .row{display:flex;justify-content:space-between;font-size:12px;color:#5d6878;margin-top:6px}.warning{background:#fff0ee;color:#b3423a;padding:10px;border-radius:8px;font-size:12px}.dialog select{width:100%;padding:10px;margin:8px 0;border:1px solid #bbc9db;border-radius:8px}.toast{position:absolute;bottom:155px;left:25px;right:25px;background:#24364eea;color:white;text-align:center;padding:10px;border-radius:9px;z-index:10;font-size:12px}.toast[hidden]{display:none}#logs{max-height:125px;overflow:auto;white-space:pre-wrap;font-size:11px;color:#5f7084}.statusline{margin-bottom:10px;color:#827044;font-size:12px}.visuallyhidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}@media(max-width:880px){.layout{display:flex;flex-direction:column;gap:20px;max-width:500px;margin:18px auto;padding:0 12px}.phone{height:850px}.intro{order:2}}@media(max-width:430px){.phone{border-radius:18px}.layout{padding:0 7px}.dialog{padding:21px 17px}}
+
+
+[hidden]{display:none!important}.diskScreen{display:flex;flex-direction:column;flex:1;min-height:0}.orderScreen{overflow:auto;flex:1;padding:3px 18px 20px}.back{font-size:30px;line-height:1;padding:0 5px}.orderCard{border:1px solid #d2d9e4;border-radius:25px;padding:22px;background:#ffffffdd;margin-bottom:17px;box-shadow:0 3px 9px #243b530a}.orderTitle{display:flex;align-items:flex-start;gap:12px}.orderTitle h2{font-size:22px;line-height:1.35;margin:0;flex:1}.stateChip{background:#e6f1ff;border-radius:15px;padding:4px 9px;color:#2882bd;white-space:nowrap;font-size:12px}.taskSteps{padding-left:20px;color:#626b76;font-size:14px;margin:22px 0 25px}.taskSteps li{margin:9px 0}.orderFacts{border-top:1px solid #e6e9ee;padding-top:20px}.orderFacts>div{display:flex;gap:15px;justify-content:space-between;margin:15px 0}.orderFacts span{color:#7a8088;white-space:nowrap}.orderFacts b{font-weight:500;text-align:right}.orderFacts .id{font-size:12px;overflow-wrap:anywhere;max-width:190px}.compact{padding:16px 22px}.compact h2{margin:0}.deviceButton{width:100%;margin-bottom:10px;background:#d7e7fb;border-color:#b8d9f6;font-weight:600}.orderButtons{display:flex;gap:10px}.orderButtons button{flex:1;padding:12px 8px;font-size:17px}.routeBanner{margin:0 18px 11px;border-radius:12px;background:#eef4ff;border:1px solid #c9dbfa;padding:10px 12px}.routeBanner strong,.routeBanner span,.routeBanner small{display:block}.routeBanner span{font-size:12px;margin:2px 0}.routeBanner small{font-size:11px;color:#6983a5}.orderBadge{display:inline-block!important;border-radius:5px;padding:2px 6px;font-size:11px;font-weight:500;white-space:nowrap;vertical-align:middle}.activeBadge{background:#e1f5e8;color:#29934c}.recentBadge{background:#e8eaee;color:#797f88}.orderOptions{display:flex;flex-direction:column;gap:8px}.orderOption{display:flex;align-items:center;gap:10px;background:white;border:1px solid #d6dfec;border-radius:12px;padding:12px;cursor:pointer}.orderOption:has(input:checked){background:#ebf3ff;border-color:#74a7e9}.orderOption span{flex:1;min-width:0}.orderOption strong{display:block;font-size:13px}.orderOption small{display:block;overflow-wrap:anywhere;font-size:10px;color:#7e8b9d;margin-top:4px}.orderOption input{accent-color:#3478ed}.checkline{display:flex;align-items:flex-start;gap:8px;font-size:12px;margin:12px 0}.checkline input{width:16px;height:16px;flex-shrink:0}#events{white-space:pre-wrap;line-height:1.8}.phone{height:880px}.top{min-height:66px;position:relative}.top strong{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}.grouphead label{font-size:13px}.grouphead{padding:12px}.dialog .foot button{font-size:13px}.routeBanner .orderBadge{margin-left:5px}@media(max-width:880px){.phone{height:850px}.intro{order:2}}
+
+.associationButtons{display:flex;gap:12px}.associationButtons button{flex:1;padding:12px 5px;font-size:15px}.orderOption.disabledOption{opacity:.4;background:#e4e7eb;border-color:#d6dae0;cursor:not-allowed}.orderOption.disabledOption input{pointer-events:none}.orderOptions{max-height:365px;overflow:auto}.orderOption strong{line-height:1.5}
+.layout{max-width:1110px;gap:50px;margin-top:26px}.intro h1{font-size:29px;margin-top:12px}.editorPanel{border-color:#9ebfeb;box-shadow:0 6px 22px #233b5908}.editorPanel h2,.panel h2{margin-top:0}.editorPanel details{margin-top:12px}.editorPanel summary,details.panel>summary{cursor:pointer;font-weight:600;color:#435e80}.nameEditor{display:block;font-size:12px;color:#52657d;margin-top:12px}.nameEditor input{display:block;width:100%;padding:8px;border:1px solid #c6d3e4;border-radius:6px;background:#fbfdff;margin-top:4px;min-width:0}.editorSave{font-size:11px;color:#558063;margin-top:14px}.editing [contenteditable=true]{outline:1px dashed #3d8ddf;outline-offset:3px;cursor:text!important;min-width:12px;user-select:text!important}.editing [contenteditable=true]:focus{outline:2px solid #3d8ddf;background:#fff7d5;color:#263b4e}.editing button[contenteditable=true]{opacity:1}.editing .phone *{caret-color:#126de0}.phone{height:880px}.episode{padding:15px 13px}.grouphead b{font-weight:600}.orderOption strong b{font-weight:600}.associationButtons button{min-width:0}.orderOption .orderBadge{margin-left:4px}.intro>.review{font-size:13px}.orderOption .activeBadge{background:#ddf3e5;color:#208446}.orderOption .recentBadge{background:#e8e9ec;color:#7e848c}.orderTitle h2{overflow-wrap:anywhere}.orderOption strong b{overflow-wrap:anywhere}.editorPanel .controls button{font-size:13px;padding:8px 12px}.dialog .foot{justify-content:stretch}.dialog .foot button{flex:1}.phone .back{position:relative;z-index:1}@media(min-width:881px){.phone{position:sticky;top:20px}}@media(max-width:880px){.layout{margin-top:12px}.phone{height:850px;width:100%;flex-shrink:0}.intro{width:100%}}
+
+.deviceScreen{flex:1;min-height:0;overflow:auto;padding:4px 18px 26px}.deviceCard{border:1px solid #d2d9e2;border-radius:23px;background:#ffffffd9;box-shadow:0 4px 12px #243b5310;margin-bottom:14px;padding:17px 18px}.identityCard{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:17px 19px}.identityCard h2{font-size:16px;line-height:1.5;margin:3px 0 1px}.detailCaption{font-size:11px;color:#8893a0;margin:0;display:block}.lastOnline{font-size:10px;color:#8a939e;margin:1px 0}.connectionChip{font-size:11px;white-space:nowrap;border-radius:18px;padding:5px 9px}.connectionChip.online{background:#e5f5ed;color:#379577;border:1px solid #afd8c5}.connectionChip.offline{background:#fbeeed;color:#ce6a6a;border:1px solid #e6caca}.metricGrid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.metricCard{padding:15px 17px;margin-bottom:14px}.metricCard strong{font-size:21px;display:block;line-height:1.7;margin-top:1px}.meter{height:5px;background:#e1e5e6;border-radius:6px;margin-top:10px;overflow:hidden}.meter i{height:100%;width:98%;display:block;background:#4883ed;border-radius:6px}.meter.storage i{width:17%;background:#f2b44d}.networkCard{position:relative}.networkCard>strong{display:block;font-size:15px;margin:2px 0 5px}.signalIcon{position:absolute;right:20px;top:30px;color:#4f87e8;letter-spacing:1px;font-size:15px}.dataCard{padding:0 17px}.releaseRow{display:flex;align-items:center;gap:10px;padding:16px 0;border-bottom:1px solid #e6e9ef}.releaseRow>div,.diagnosticRow>div{flex:1;min-width:0}.releaseRow strong,.diagnosticRow strong{font-size:13px;display:block}.releaseRow small,.diskEntry small,.diagnosticRow small{display:block;color:#9097a1;font-size:10px;font-weight:400}.detailIcon{width:28px;height:30px;display:flex;align-items:center;justify-content:center;font-size:22px;border-radius:9px;flex-shrink:0}.detailIcon.orange{color:#e99c77;background:#fff0e6}.detailIcon.purple{color:#8a72c4;background:#f0eaf8}.detailIcon.blue{color:#6694cf;background:#f0f6ff}.releaseButton{background:#ef7471;border:1px solid #e36e6b;color:white;font-size:11px;padding:9px 10px;border-radius:10px}.diskEntry{display:flex;align-items:center;gap:10px;width:100%;padding:16px 0;border:0;background:transparent;text-align:left;min-width:0}.diskEntry>span:nth-child(2){flex:1;min-width:0}.diskEntry b{font-size:13px;display:block}.entryCount{white-space:nowrap;font-size:11px;color:#7b8492}.diagnosticsCard{padding:16px 18px}.diagnosticsCard h2{margin:0 0 7px;font-size:14px}.diagnosticRow{display:flex;align-items:center;gap:10px;padding:10px 0}.diagnosticRow button{font-size:10px;padding:7px 10px;background:#edf2fa;color:#56718e;border-color:#dce4ef}.diagnosticRow button:disabled{background:#e2e4e6;color:#888e96;opacity:.7}@media(max-width:430px){.deviceScreen{padding-left:16px;padding-right:16px}.deviceCard{border-radius:21px}.identityCard h2{font-size:14px}.releaseRow{gap:8px}.diskEntry{gap:8px}}
+
+.dataCard>.diskEntry{padding-top:19px;padding-bottom:19px;border-bottom:1px solid #e6e9ef;border-radius:0}.dataCard>.diskEntry:hover{background:#edf4fc}.releaseRow{border-bottom:0;padding:17px 0;gap:10px}.releaseRow strong{color:#526174;font-size:12px}.releaseRow small{line-height:1.65;font-size:10px}.releaseRow .reclaimSpace{margin-top:3px;color:#7c8795;font-size:10px}.detailIcon.cleanupIcon{background:#f0f3f6;color:#8b97a5;font-size:20px}.releaseButton{background:transparent;color:#6d7d8f;border:1px solid #cbd4df;padding:7px 13px;border-radius:8px;font-size:12px;flex-shrink:0}.releaseButton:hover:enabled{background:#eef2f6}.releaseButton:disabled{background:#f6f7f9;color:#a3abb6;opacity:.65}.diskEntry>span:nth-child(2){padding-right:3px}.diskEntry b{font-size:14px;color:#25374b}.entryCount{font-size:12px}@media(max-width:430px){.releaseRow{gap:8px}.releaseRow strong{font-size:12px}.releaseRow small{font-size:9px}.releaseButton{padding:7px 11px}}
+
+.dialog.orderPicker{display:flex;flex-direction:column;max-height:94%;overflow:hidden;padding:22px 19px}.orderPicker h2{margin-bottom:9px;flex-shrink:0}.orderPicker .pickerIntro{font-size:12px;line-height:1.6;margin:0 0 12px;flex-shrink:0}.orderSearch{display:block;flex-shrink:0;margin-bottom:8px}.orderSearch input{width:100%;border:1px solid #cbd7e6;border-radius:10px;background:#fff;padding:10px 12px;font-size:13px;color:#263d55;outline:none}.orderSearch input:focus{border-color:#6b9fe5;box-shadow:0 0 0 2px #3478ed18}.pickerCount{font-size:10px;color:#73829a;line-height:1.6;margin-bottom:9px;flex-shrink:0}.orderPicker .orderOptions{min-height:110px;max-height:345px;overflow-y:auto;overscroll-behavior:contain;padding-right:5px;scrollbar-gutter:stable;flex:1}.orderPicker .orderOption{flex-shrink:0;padding:11px 12px}.orderPicker .dispatchTime{color:#8792a1;margin-top:3px}.pickerEmpty{text-align:center;color:#687e95;padding:40px 10px;font-size:13px}.pickerSummary{flex-shrink:0;padding-top:11px}.pickerSelected{font-size:11px;line-height:1.5;color:#3972ab;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}.pickerSummary p{font-size:12px;margin:5px 0 0}.orderPicker .foot{margin-top:15px;flex-shrink:0}.orderPicker input[type=radio]{flex-shrink:0;width:17px;height:17px}.orderPicker .orderOption strong{font-size:12px}.orderPicker .orderBadge{font-size:10px}@media(max-width:430px){.dialog.orderPicker{padding:20px 16px}.orderPicker .orderOptions{max-height:320px}.orderPicker .orderOption{padding:10px}.pickerCount{font-size:10px}}
+
+.orderPicker .projectName{color:#7b8799;line-height:1.5}.orderPicker .workOrderDates{color:#8792a1;line-height:1.5;margin-top:3px;font-variant-numeric:tabular-nums}
+</style></head><body><main class="layout">
+ <section class="intro">
+  <span class="tag">V1.9 · 可编辑交互原型</span>
+  <h1>从设备详情关联与上传</h1>
+  <p>从设备详情进入，无需激活工单。未关联数据先选工单完成关联；已关联数据直接确认上传。</p>
+  <div class="panel editorPanel">
+   <h2>编辑与保存</h2>
+   <div class="controls"><button id="editToggle" class="primary" onclick="toggleEdit()" aria-pressed="false">编辑文案</button><button id="exportPrototype" onclick="exportPrototype()">导出 HTML</button><button onclick="resetCopy()">还原文案</button></div>
+   <p id="editHint" class="small">点击「编辑文案」，直接修改手机页面中带虚线的文字；切回「交互演示」即可继续操作。编辑会自动保存在本机，导出可保留修改。</p>
+   <details><summary>修改工单名称</summary><div id="orderEditor"><label class="nameEditor">工单 A<input aria-label="工单A名称" data-name-field="A" value="给上学用书包装入书和文具"></label><label class="nameEditor">工单 B<input aria-label="工单B名称" data-name-field="B" value="准备饮品并复原台面（矿泉水+杯）"></label><label class="nameEditor">工单 C<input aria-label="工单C名称" data-name-field="C" value="测试安排"></label><label class="nameEditor">工单 D0<input aria-label="工单D0名称" data-name-field="D0" value="整理餐桌上的餐具"></label><label class="nameEditor">工单 D1<input aria-label="工单D1名称" data-name-field="D1" value="将文件分类放入收纳盒"></label><label class="nameEditor">工单 D2<input aria-label="工单D2名称" data-name-field="D2" value="整理货架上的商品"></label><label class="nameEditor">工单 D3<input aria-label="工单D3名称" data-name-field="D3" value="把杯子放回橱柜"></label><label class="nameEditor">工单 D4<input aria-label="工单D4名称" data-name-field="D4" value="收纳桌面的办公用品"></label><label class="nameEditor">工单 D5<input aria-label="工单D5名称" data-name-field="D5" value="将衣物折叠放入收纳箱"></label><label class="nameEditor">工单 D6<input aria-label="工单D6名称" data-name-field="D6" value="整理厨房台面"></label><label class="nameEditor">工单 D7<input aria-label="工单D7名称" data-name-field="D7" value="把工具放回工具箱"></label><label class="nameEditor">工单 D8<input aria-label="工单D8名称" data-name-field="D8" value="摆放茶具并收拾桌面"></label><label class="nameEditor">工单 D9<input aria-label="工单D9名称" data-name-field="D9" value="将零食分类装入购物袋"></label><label class="nameEditor">工单 D10<input aria-label="工单D10名称" data-name-field="D10" value="整理玄关鞋柜"></label><label class="nameEditor">工单 D11<input aria-label="工单D11名称" data-name-field="D11" value="将书籍分类放回书架"></label></div></details>
+   <div class="editorSave" id="editStatus" role="status">已导出 HTML · 修改的文案已包含在文件内</div>
+  </div>
+  <div class="panel"><h2>演示入口</h2><div class="controls">
+   <button class="primary" onclick="scenario('device')">从设备详情开始</button><button onclick="scenario('order')">从工单激活开始</button><button onclick="enterGeneral()">普通设备入口</button>
+   <button onclick="openOrder()">工单详情</button><button onclick="openDevice()">设备详情</button><button onclick="scenario('replenish')">关联后补传</button><button onclick="scenario('failure')">上传异常状态</button>
+  </div><p class="small">勾选未关联数据后点击「关联工单」；勾选时保留当前列表和滚动位置。勾选已关联数据后，可取消关联或上传。重置演示不会清除编辑的文案。</p></div>
+  <details class="panel"><summary>查看联动状态与异常演示</summary><div id="auditStatus"><p>页面：设备磁盘数据<br>磁盘页返回：设备详情<br>关联范围：可见的已下发工单<br>A 激活状态：<strong>未激活</strong><br>A 工单提示：无标签</p></div><div id="events" class="small">从普通设备入口进入，可选择其他可见已下发工单。
+从普通设备入口进入，可选择其他可见已下发工单。</div>
+   <label class="checkline"><input id="failAssoc" type="checkbox"> 模拟下一次关联失败</label>
+   <label class="checkline"><input id="failTask" type="checkbox"> 模拟创建上传任务失败</label>
+   <label class="checkline"><input id="offline" type="checkbox" onchange="connected=!this.checked;render()"> 模拟设备未连接</label>
+   <div class="controls"><button onclick="finishAll()">模拟上传完成</button></div>
+  </details>
+  <ol class="review"><li>设备详情 → 设备磁盘数据，默认打开「未上传」。无需激活工单。</li><li>选工单显示项目名称和工单起止日期，支持按名称 / 编号搜索和列表内滚动；仅最近一个工单显示「近期上传过」并置顶，其余按下发时间从新到旧排列。</li><li>未关联数据：勾选 → 关联工单 → 选择任一可见的已下发工单 → 确定。只关联，不上传。</li><li>已关联数据：勾选 → 上传数据 → 核对工单名称、编号、条数、总时长 → 确认上传。</li><li>关联有误：勾选 → 取消关联 → 确认 → 回到未关联分组，再选工单。</li><li>上传任务创建后进入「上传中」；模拟上传完成后进入「本地已传」。两页均无底部按钮。</li><li>取消选工单不产生关联；取消上传确认保留关联。此入口左上角返回设备详情。</li><li>任务创建失败：保留关联并可重试；接收结果未知：先核查，不重复提交。</li></ol>
+  <p class="small">本地演示，不连接真实设备。保留未上传、上传中、本地已传三个标签页。</p><div id="logs" hidden="">尚无删除操作。</div>
+ </section>
+ <section class="phone" aria-label="手机交互原型">
+  <header class="top"><button class="link back" id="back" onclick="back()" aria-label="返回">‹</button><strong id="screenTitle" data-screen="disk" contenteditable="false" data-edit-original="设备磁盘数据" data-edit-key="text:设备磁盘数据">设备磁盘数据</strong><button class="link" id="all" onclick="selectAll()" data-edit-original="全选" data-edit-key="text:全选" contenteditable="false">全选</button></header>
+  <div id="orderScreen" class="orderScreen" hidden=""><article class="orderCard"><div class="orderTitle"><h2 data-order-name="A" data-edit-original="给上学用书包装入书和文具" data-edit-key="order:A" contenteditable="false">给上学用书包装入书和文具</h2><span class="stateChip" data-edit-original="已分配" data-edit-key="text:已分配" contenteditable="false">已分配</span></div><ol class="taskSteps"><li data-edit-original="打开书包主袋和前袋" data-edit-key="text:打开书包主袋和前袋" contenteditable="false">打开书包主袋和前袋</li><li data-edit-original="把两本书对齐书脊后放入主袋" data-edit-key="text:把两本书对齐书脊后放入主袋" contenteditable="false">把两本书对齐书脊后放入主袋</li><li data-edit-original="将笔与便签本放入前袋，避免笔尖外露" data-edit-key="text:将笔与便签本放入前袋，避免笔尖外露" contenteditable="false">将笔与便签本放入前袋，避免笔尖外露</li><li data-edit-original="拉好各袋拉链" data-edit-key="text:拉好各袋拉链" contenteditable="false">拉好各袋拉链</li><li data-edit-original="把两根肩带调整到适合背负的近似等长状态" data-edit-key="text:把两根肩带调整到适合背负的近似等长状态" contenteditable="false">把两根肩带调整到适合背负的近似等长状态</li></ol><div class="orderFacts"><div><span data-edit-original="分配用户 ID" data-edit-key="text:分配用户 ID" contenteditable="false">分配用户 ID</span><b data-edit-original="117" data-edit-key="text:117" contenteditable="false">117</b></div><div><span data-edit-original="采集轮次" data-edit-key="text:采集轮次" contenteditable="false">采集轮次</span><b data-edit-original="Episode 200" data-edit-key="text:Episode 200" contenteditable="false">Episode 200</b></div><div><span data-edit-original="工单编号" data-edit-key="text:工单编号" contenteditable="false">工单编号</span><b class="id" data-edit-original="f3ef6b04-a3be-4a87-8c50-26d9a65861c0" data-edit-key="text:f3ef6b04-a3be-4a87-8c50-26d9a65861c0" contenteditable="false">f3ef6b04-a3be-4a87-8c50-26d9a65861c0</b></div><div><span data-edit-original="截止日期" data-edit-key="text:截止日期" contenteditable="false">截止日期</span><b data-edit-original="2026-12-30" data-edit-key="text:2026-12-30" contenteditable="false">2026-12-30</b></div><div><span data-edit-original="创建时间" data-edit-key="text:创建时间" contenteditable="false">创建时间</span><b data-edit-original="2026-12-01" data-edit-key="text:2026-12-01" contenteditable="false">2026-12-01</b></div></div></article><article class="orderCard compact"><h2 data-edit-original="标签配置" data-edit-key="text:标签配置" contenteditable="false">标签配置</h2><p data-edit-original="书包、书籍、文具" data-edit-key="text:书包、书籍、文具" contenteditable="false">书包、书籍、文具</p></article></div>
+  <div id="deviceScreen" class="deviceScreen" hidden="">
+  <article class="deviceCard identityCard"><div><small class="detailCaption" data-edit-original="DEVICE SN" data-edit-key="text:DEVICE SN" contenteditable="false">DEVICE SN</small><h2 data-edit-original="DAP922269A0075E8" data-edit-key="text:DAP922269A0075E8" contenteditable="false">DAP922269A0075E8</h2><p class="lastOnline" data-edit-original="最后在线：2026-12-16 09:30" data-edit-key="text:最后在线：2026-12-16 09:30" contenteditable="false">最后在线：2026-12-16 09:30</p></div><span class="connectionChip online">● 在线</span></article>
+  <div class="metricGrid"><article class="deviceCard metricCard"><p class="detailCaption" data-edit-original="当前电量" data-edit-key="text:当前电量" contenteditable="false">当前电量</p><strong data-edit-original="98%" data-edit-key="text:98%" contenteditable="false">98%</strong><div class="meter"><i></i></div></article><article class="deviceCard metricCard"><p class="detailCaption" data-edit-original="存储空间" data-edit-key="text:存储空间" contenteditable="false">存储空间</p><strong data-edit-original="17% 已用" data-edit-key="text:17% 已用" contenteditable="false">17% 已用</strong><div class="meter storage"><i></i></div></article></div>
+  <article class="deviceCard networkCard"><small class="detailCaption" data-edit-original="当前工作网络" data-edit-key="text:当前工作网络" contenteditable="false">当前工作网络</small><strong data-edit-original="Daimon_test" data-edit-key="text:Daimon_test" contenteditable="false">Daimon_test</strong><span class="signalIcon" aria-hidden="true">▂▃▅▇</span><p class="lastOnline" data-edit-original="接收速率 0.04 KB/s · 发送速率 0.06 KB/s" data-edit-key="text:接收速率 0.04 KB/s · 发送速率 0.06 KB/s" contenteditable="false">接收速率 0.04 KB/s · 发送速率 0.06 KB/s</p></article>
+  <article class="deviceCard dataCard"><button class="diskEntry" onclick="enterGeneral()"><span class="detailIcon purple" aria-hidden="true">▤</span><span><b data-edit-original="设备磁盘数据" data-edit-key="text:设备磁盘数据" contenteditable="false">设备磁盘数据</b><small data-edit-original="未上传 5 条 · 已上传 1 条" data-edit-key="text:未上传 5 条 · 已上传 1 条" contenteditable="false">未上传 5 条 · 已上传 1 条</small></span><span class="entryCount">6条 ›</span></button><div class="releaseRow"><span class="detailIcon cleanupIcon" aria-hidden="true">♧</span><div><strong data-edit-original="清理已上传副本" data-edit-key="text:清理已上传副本" contenteditable="false">清理已上传副本</strong><small data-edit-original="仅清理设备本地副本，不影响云端数据" data-edit-key="text:仅清理设备本地副本，不影响云端数据" contenteditable="false">仅清理设备本地副本，不影响云端数据</small><small class="reclaimSpace" data-edit-original="可释放 132.0 MB" data-edit-key="text:可释放 132.0 MB" contenteditable="false">可释放 132.0 MB</small></div><button class="releaseButton" onclick="releaseCopies()" data-edit-original="清理" data-edit-key="text:清理" contenteditable="false">清理</button></div></article>
+  <article class="deviceCard diagnosticsCard"><h2 data-edit-original="设备诊断" data-edit-key="text:设备诊断" contenteditable="false">设备诊断</h2><div class="diagnosticRow"><span class="detailIcon blue" aria-hidden="true">◴</span><div><strong data-edit-original="网络诊断" data-edit-key="text:网络诊断" contenteditable="false">网络诊断</strong><small data-edit-original="设备在线" data-edit-key="text:设备在线" contenteditable="false">设备在线</small></div><button onclick="toast('诊断请求已发起（模拟）')" data-edit-original="开始诊断" data-edit-key="text:开始诊断" contenteditable="false">开始诊断</button></div><div class="diagnosticRow"><span class="detailIcon blue" aria-hidden="true">♧</span><div><strong data-edit-original="软件版本诊断" data-edit-key="text:软件版本诊断" contenteditable="false">软件版本诊断</strong><small data-edit-original="设备在线" data-edit-key="text:设备在线" contenteditable="false">设备在线</small></div><button onclick="toast('诊断请求已发起（模拟）')" data-edit-original="开始诊断" data-edit-key="text:开始诊断" contenteditable="false">开始诊断</button></div><div class="diagnosticRow"><span class="detailIcon blue" aria-hidden="true">▣</span><div><strong data-edit-original="设备日志诊断" data-edit-key="text:设备日志诊断" contenteditable="false">设备日志诊断</strong><small data-edit-original="设备在线" data-edit-key="text:设备在线" contenteditable="false">设备在线</small></div><button onclick="toast('诊断请求已发起（模拟）')" data-edit-original="开始诊断" data-edit-key="text:开始诊断" contenteditable="false">开始诊断</button></div></article></div>
+  <div id="diskScreen" class="diskScreen">
+   <nav class="tabs" aria-label="数据标签页"><button onclick="changeTab('pending')" data-tab="pending" class="active" data-edit-original="未上传" data-edit-key="text:未上传" contenteditable="false">未上传</button><button onclick="changeTab('sending')" data-tab="sending" data-edit-original="上传中" data-edit-key="text:上传中" contenteditable="false" class="">上传中</button><button onclick="changeTab('done')" data-tab="done" data-edit-original="本地已传" data-edit-key="text:本地已传" contenteditable="false">本地已传</button></nav>
+   <div class="notice" data-edit-original="ⓘ 设备本地数据；清理“本地已传”不影响入账" data-edit-key="text:ⓘ 设备本地数据；清理“本地已传”不影响入账" contenteditable="false">ⓘ 设备本地数据；清理“本地已传”不影响入账</div>
+   <div id="routeBanner" class="routeBanner" hidden=""><strong>普通设备入口</strong><small>未关联数据可在上传时选择当前账号可见的已下发工单。</small></div><div class="device"><span>SN DAP922269A0075E8</span><span id="deviceStatus">在线 · 模拟数据</span></div>
+   <div id="list" class="content"><section class="group" data-group="none"><div class="grouphead"><label><input aria-label="选择未关联工单分组" type="checkbox" onchange="toggleGroup('none',this.checked)"><span><b>未关联工单</b><small>4 条数据 </small></span></label><button aria-label="展开未关联工单" onclick="toggleExpand('none')">⌃</button></div><article class="episode" data-id="EP001"><div class="epmain"><input aria-label="选择EP001" type="checkbox" onchange="toggle('EP001',this.checked)"><div class="epinfo"><div class="name">EP001</div><div class="meta">2026-12-16 09:01:00 · 1分32秒</div></div></div></article><article class="episode" data-id="EP002"><div class="epmain"><input aria-label="选择EP002" type="checkbox" onchange="toggle('EP002',this.checked)"><div class="epinfo"><div class="name">EP002</div><div class="meta">2026-12-16 09:02:00 · 2分08秒</div></div></div></article><article class="episode" data-id="EP003"><div class="epmain"><input aria-label="选择EP003" type="checkbox" onchange="toggle('EP003',this.checked)"><div class="epinfo"><div class="name">EP003</div><div class="meta">2026-12-16 09:03:00 · 1分45秒</div></div></div></article><article class="episode" data-id="EP004"><div class="epmain"><input aria-label="选择EP004" type="checkbox" onchange="toggle('EP004',this.checked)"><div class="epinfo"><div class="name">EP004</div><div class="meta">2026-12-16 09:04:00 · 1分27秒</div></div></div></article></section><section class="group" data-group="B"><div class="grouphead"><label><input aria-label="选择准备饮品并复原台面（矿泉水+杯）分组" type="checkbox" onchange="toggleGroup('B',this.checked)"><span><b data-order-name="B" data-edit-original="准备饮品并复原台面（矿泉水+杯）" data-edit-key="order:B" contenteditable="false">准备饮品并复原台面（矿泉水+杯）</b><small>1 条数据 </small></span></label><button aria-label="展开准备饮品并复原台面（矿泉水+杯）" onclick="toggleExpand('B')">⌃</button></div><article class="episode" data-id="EP005"><div class="epmain"><input aria-label="选择EP005" type="checkbox" onchange="toggle('EP005',this.checked)"><div class="epinfo"><div class="name">EP005</div><div class="meta">2026-12-16 09:05:00 · 1分39秒</div></div></div></article></section></div>
+  </div>
+  <footer id="bottom" class="bottom"><div class="selection">已选 0 条 · 0分00秒</div><div class="associationButtons"><button disabled="" onclick="unlink()" data-edit-original="取消关联" data-edit-key="text:取消关联" contenteditable="false">取消关联</button><button class="primary" disabled="" onclick="upload()" data-edit-original="上传数据" data-edit-key="text:上传数据" contenteditable="false">上传数据</button></div></footer>
+  <div id="overlay" class="overlay" hidden=""><section role="dialog" aria-modal="true" aria-labelledby="modalTitle" class="dialog" id="modal"></section></div>
+  <div role="status" id="toast" class="toast" hidden=""></div>
+ </section>
+</main>
+<script id="prototype-config" type="application/json">{"version":19,"storageKey":"datahub-prototype-v19","copy":{},"names":{}}</script><script>const orders={
+ A:{name:'给上学用书包装入书和文具',dispatchedAt:'2026-12-10T09:00:00+08:00',id:'f3ef6b04-a3be-4a87-8c50-26d9a65861c0',auth:true},
+ B:{name:'准备饮品并复原台面（矿泉水+杯）',dispatchedAt:'2026-12-15T14:00:00+08:00',id:'WO102602',auth:true},
+ C:{name:'测试安排',dispatchedAt:'2026-12-16T10:00:00+08:00',id:'WO102603',auth:true},
+ X:{name:'无权限工单',id:'WO_PRIVATE',auth:false}
+};
+const extraOrderNames=['整理餐桌上的餐具','将文件分类放入收纳盒','整理货架上的商品','把杯子放回橱柜','收纳桌面的办公用品','将衣物折叠放入收纳箱','整理厨房台面','把工具放回工具箱','摆放茶具并收拾桌面','将零食分类装入购物袋','整理玄关鞋柜','将书籍分类放回书架'];
+extraOrderNames.forEach((name,i)=>{orders['D'+i]={name,id:'WO'+String(102604+i),auth:true,dispatchedAt:`2026-12-${String(17-i).padStart(2,'0')}T09:30:00+08:00`}});
+const projectExamples=['居家场景采集项目','办公场景采集项目','商超场景采集项目'];
+Object.entries(orders).forEach(([k,o],i)=>{
+ o.projectName=k==='A'||k==='B'?'日常任务采集项目':k==='C'?'场景测试项目':projectExamples[i%projectExamples.length];
+ o.startDate=o.dispatchedAt?.slice(0,10)||'2026-12-01';
+ o.endDate='2026-12-30';
+});
+let orderPicker=null;
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let rows=[],tab='pending',screen='order',diskReturnTo='device',sourceOrder=null,activeOrder=null,stage='assigned',associationMode=false,recent=new Set(),selected=new Set(),expanded=new Set(['none','A','B','C']),logs=[],eventList=[],connected=true,lastFocus=null,confirmAction=null;
+function duration(n){return `${Math.floor(n/60)}分${String(n%60).padStart(2,'0')}秒`}
+function item(id,order,sec,state='pending'){return {id,order,sec,state,sizeBytes:Math.round(sec*1.2*1024*1024),time:'2026-12-16 09:'+id.slice(-2)+':00'}}
+function logEvent(s){eventList.unshift(s);eventList=eventList.slice(0,5)}
+function badge(k){return activeOrder===k?'<span class="orderBadge activeBadge">激活</span>':[...recent].at(-1)===k?'<span class="orderBadge recentBadge">近期上传过</span>':''}
+function scenario(type){
+ rows=[item('EP001',null,92),item('EP002',null,128),item('EP003',null,105),item('EP004',null,87),item('EP005','B',99),item('EP006','A',110,'done')];
+ tab='pending';screen='order';diskReturnTo='device';sourceOrder=null;activeOrder=null;stage='assigned';associationMode=false;recent=new Set();selected.clear();expanded=new Set(['none','A','B','C']);eventList=[];logs=[];connected=true;
+ ['failAssoc','failTask','offline'].forEach(id=>$(id).checked=false);$('logs').textContent='尚无删除操作。';closeModal();
+ if(type==='replenish'){rows[0].order='A';rows[0].state='sending';recent.add('A');stage='completed';sourceOrder=null;screen='disk';associationMode=true;logEvent('首批数据已关联，A 已自动结束激活；剩余数据待补传。')}
+ if(type==='device'){screen='device';logEvent('从设备详情开始：无需激活工单，关联与上传分开操作。')}
+ if(type==='failure'){screen='disk';rows.push(item('EP007','A',70,'failed'),item('EP008','B',80,'unknown'),item('EP009','A',90,'sending'));tab='sending'}
+ render();
+}
+function enterGeneral(){closeModal();screen='disk';diskReturnTo='device';sourceOrder=null;associationMode=false;tab='pending';selected.clear();render();logEvent('从普通设备入口进入，可选择其他可见已下发工单。');renderAudit()}
+function back(){
+ if(screen==='disk'){
+  const destination=diskReturnTo;
+  closeModal();selected.clear();associationMode=false;
+  if(destination==='order'){screen='order';logEvent('尚未关联成功，返回工单详情；A 激活状态保持不变。');render()}
+  else openDevice();
+ }else toast(screen==='device'?'当前为设备详情页（演示起点）':'当前为工单详情页（演示起点）');
+}
+function openOrder(){closeModal();screen='order';selected.clear();associationMode=false;render()}
+function openDevice(){closeModal();screen='device';diskReturnTo='device';sourceOrder=null;selected.clear();associationMode=false;render()}
+
+function activate(){activeOrder='A';stage='collecting';logEvent('A 激活成功。');render()}
+function pauseCollection(){stage='paused';render()}
+function finishCollection(){stage='ready';logEvent('采集操作已结束；等待关联，A 继续保持激活。');render()}
+function resumeCollection(){stage='collecting';render()}
+function goUpload(){
+ modal('确认采集结束去上传？','<p>将前往当前设备的磁盘数据页，请勾选本次需要上传的数据。</p>','确定',()=>{
+  if(!connected){closeModal();modal('请先连接设备','<p>连接成功后，继续前往 A 工单的设备磁盘数据页。</p>','连接并继续',()=>{connected=true;$('offline').checked=false;enterSource()});return}
+  enterSource();
+ });
+}
+function enterSource(){closeModal();screen='disk';diskReturnTo='order';sourceOrder=activeOrder==='A'?'A':null;associationMode=true;tab='pending';selected.clear();logEvent(sourceOrder?'进入 A 的关联选择页；关联成功前仅 A 可选。':'进入设备磁盘数据页；可选择任一可见的已下发工单。');render()}
+function beginAssociation(){associationMode=true;tab='pending';selected=new Set(chosen().filter(r=>!r.order&&eligible(r)).map(r=>r.id));render()}
+function cancelAssociation(){associationMode=false;selected.clear();closeModal();logEvent('取消关联选择，留在设备磁盘数据页；工单激活状态不变。');refreshSelection()}
+function deviceInfo(){openDevice()}
+function formatSpace(bytes){
+ const mb=bytes/(1024*1024);
+ return mb>=1024?(mb/1024).toFixed(2)+' GB':mb.toFixed(1)+' MB';
+}
+function releaseCopies(){
+ const copies=rows.filter(r=>r.state==='done');
+ if(!copies.length)return toast('暂无可清理的已上传副本');
+ const copyIds=new Set(copies.map(r=>r.id));
+ const space=formatSpace(copies.reduce((total,r)=>total+r.sizeBytes,0));
+ modal('清理已上传副本？',`<p>将清理设备中已确认上传成功的 <b>${copies.length} 条</b>数据，释放 <b>${space}</b>。</p><p>云端数据和入账条数不受影响。</p><p>未上传、上传中及上传结果待确认的数据均会保留。</p>`,'确认清理',()=>{
+  if(copies.some(r=>!rows.includes(r)||r.state!=='done')){closeModal();render();return toast('数据状态已变化，请重新确认')}
+  rows=rows.filter(r=>!copyIds.has(r.id));
+  selected=new Set([...selected].filter(id=>!copyIds.has(id)));
+  logEvent(`已清理 ${copies.length} 条已上传本地副本，释放 ${space}；云端数据不变。`);
+  closeModal();render();toast(`已清理 ${copies.length} 条副本，释放 ${space}`);
+ },true);
+}
+function renderDevice(){
+ const uploaded=rows.filter(r=>r.state==='done').length;
+ const pending=rows.length-uploaded;
+ const reclaimBytes=rows.filter(r=>r.state==='done').reduce((total,r)=>total+r.sizeBytes,0);
+ $('deviceScreen').innerHTML=`
+  <article class="deviceCard identityCard"><div><small class="detailCaption">DEVICE SN</small><h2>DAP922269A0075E8</h2><p class="lastOnline">最后在线：2026-12-16 09:30</p></div><span class="connectionChip ${connected?'online':'offline'}">● ${connected?'在线':'离线'}</span></article>
+  <div class="metricGrid"><article class="deviceCard metricCard"><p class="detailCaption">当前电量</p><strong>98%</strong><div class="meter"><i></i></div></article><article class="deviceCard metricCard"><p class="detailCaption">存储空间</p><strong>17% 已用</strong><div class="meter storage"><i></i></div></article></div>
+  <article class="deviceCard networkCard"><small class="detailCaption">当前工作网络</small><strong>${connected?'Daimon_test':'未获取'}</strong><span class="signalIcon" aria-hidden="true">▂▃▅▇</span><p class="lastOnline">接收速率 0.04 KB/s · 发送速率 0.06 KB/s</p></article>
+  <article class="deviceCard dataCard"><button class="diskEntry" onclick="enterGeneral()"><span class="detailIcon purple" aria-hidden="true">▤</span><span><b>设备磁盘数据</b><small>未上传 ${pending} 条 · 已上传 ${uploaded} 条</small></span><span class="entryCount">${rows.length}条 ›</span></button><div class="releaseRow"><span class="detailIcon cleanupIcon" aria-hidden="true">♧</span><div><strong>清理已上传副本</strong><small>仅清理设备本地副本，不影响云端数据</small><small class="reclaimSpace">${uploaded?'可释放 '+formatSpace(reclaimBytes):'暂无可清理副本'}</small></div><button class="releaseButton" ${uploaded?'':'disabled'} onclick="releaseCopies()">清理</button></div></article>
+  <article class="deviceCard diagnosticsCard"><h2>设备诊断</h2>${[['◴','网络诊断'],['♧','软件版本诊断'],['▣','设备日志诊断']].map(([icon,name])=>`<div class="diagnosticRow"><span class="detailIcon blue" aria-hidden="true">${icon}</span><div><strong>${name}</strong><small>设备${connected?'在线':'离线'}</small></div><button ${connected?'':'disabled'} onclick="toast('诊断请求已发起（模拟）')">开始诊断</button></div>`).join('')}</article>`;
+ $('bottom').innerHTML='';
+}
+function renderOrder(){
+ const status={assigned:'已分配',collecting:'进行中',paused:'已暂停',ready:'待关联上传',completed:'采集完成'}[stage];
+ $('orderScreen').innerHTML=`<article class="orderCard"><div class="orderTitle"><h2 data-order-name="A">${esc(orders.A.name)}</h2><span class="stateChip">${status}</span></div><ol class="taskSteps"><li>打开书包主袋和前袋</li><li>把两本书对齐书脊后放入主袋</li><li>将笔与便签本放入前袋，避免笔尖外露</li><li>拉好各袋拉链</li><li>把两根肩带调整到适合背负的近似等长状态</li></ol><div class="orderFacts"><div><span>分配用户 ID</span><b>117</b></div><div><span>采集轮次</span><b>Episode 200</b></div><div><span>工单编号</span><b class="id">${orders.A.id}</b></div><div><span>截止日期</span><b>2026-12-30</b></div><div><span>创建时间</span><b>2026-12-01</b></div></div></article><article class="orderCard compact"><h2>标签配置</h2><p>书包、书籍、文具</p></article>`;
+ let buttons=stage==='assigned'?'<button class="primary" onclick="activate()">激活</button>':stage==='collecting'?'<button onclick="pauseCollection()">暂停</button><button class="primary" onclick="finishCollection()">结束操作</button>':stage==='paused'?'<button class="primary" onclick="resumeCollection()">重新操作</button>':stage==='ready'?'<button onclick="resumeCollection()">继续采集</button><button class="primary" onclick="goUpload()">去上传</button>':'<button onclick="activate()">重新激活</button><button class="primary" onclick="goUpload()">去上传</button>';
+ $('bottom').innerHTML=`<button class="deviceButton" onclick="deviceInfo()">当前设备详情</button>${stage==='ready'?'<div class="selection">关联完成前，A 仍保持激活。</div>':''}<div class="orderButtons">${buttons}</div>`;
+}
+function renderAudit(){
+ $('auditStatus').innerHTML=`<p>页面：${{order:'工单详情',disk:'设备磁盘数据',device:'设备详情'}[screen]}<br>磁盘页返回：${diskReturnTo==='order'?'工单详情（关联前）':'设备详情'}<br>关联范围：${sourceOrder?'仅 A（关联成功前）':'可见的已下发工单'}<br>A 激活状态：<strong>${activeOrder==='A'?'保持激活':'未激活'}</strong><br>A 工单提示：${badge('A')||'无标签'}</p>`;
+ $('events').textContent=eventList.join('\n');
+}
+function visible(){return rows.filter(r=>tab==='pending'?r.state==='pending':tab==='sending'?['sending','failed','unknown'].includes(r.state):r.state==='done')}
+function eligible(r){return r.state==='pending'||r.state==='failed'}
+function inScope(r){return !sourceOrder||!r.order||r.order===sourceOrder}
+function selectable(r){return eligible(r)&&inScope(r)}
+function chosen(){return rows.filter(r=>selected.has(r.id))}
+function render(){
+ const title={order:'工单详情',disk:'设备磁盘数据',device:'设备详情'}[screen];
+ const heading=$('screenTitle');
+ if(heading.dataset.screen!==screen){delete heading.dataset.editOriginal;delete heading.dataset.editKey;heading.dataset.screen=screen}
+ heading.textContent=title;
+ $('orderScreen').hidden=screen!=='order';$('diskScreen').hidden=screen!=='disk';$('deviceScreen').hidden=screen!=='device';
+ $('all').hidden=screen!=='disk'||tab!=='pending';
+ $('bottom').hidden=screen==='device'||screen==='disk'&&tab!=='pending';
+ if(screen==='order')renderOrder();else if(screen==='device')renderDevice();else renderDisk();
+ renderAudit();
+}
+function renderDisk(){
+ document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
+ $('routeBanner').hidden=!sourceOrder;
+ $('routeBanner').innerHTML=sourceOrder?`<strong>本次关联工单 A ${badge(sourceOrder)}</strong><span>${orders[sourceOrder].name}</span><small>关联成功前仅 A 可选；完成后解除限制。</small>`:'<strong>普通设备入口</strong><small>未关联数据可在上传时选择当前账号可见的已下发工单。</small>';
+ $('deviceStatus').textContent=connected?'在线 · 模拟数据':'未连接 · 模拟数据';
+ let data=visible(),groups=[...new Set(data.map(r=>r.order||'none'))];
+ const latest=[...recent].at(-1);
+ groups.sort((a,b)=>a===latest?-1:b===latest?1:a==='none'?-1:b==='none'?1:0);
+ $('list').innerHTML=data.length?groups.map(key=>{
+  let rs=data.filter(r=>(r.order||'none')===key),can=rs.filter(selectable),name=orders[key]?.name||'未关联工单',open=expanded.has(key);
+  return `<section class="group" data-group="${key}"><div class="grouphead"><label>${tab==='pending'?`<input aria-label="选择${name}分组" type="checkbox" ${can.length?'':'disabled'} ${can.length&&can.every(r=>selected.has(r.id))?'checked':''} onchange="toggleGroup('${key}',this.checked)">`:''}<span><b ${key!=='none'?`data-order-name="${key}"`:""}>${esc(name)}</b><small>${rs.length} 条数据 ${sourceOrder&&key!=='none'&&key!==sourceOrder?'· 其他工单，仅查看':''}</small></span></label><button aria-label="展开${name}" onclick="toggleExpand('${key}')">${open?'⌃':'⌄'}</button></div>${open?rs.map(rowHTML).join(''):''}</section>`;
+ }).join(''):'<div class="empty">暂无数据</div>';
+ renderSelectionFooter();
+}
+function renderSelectionFooter(){
+ let cs=chosen(),sec=cs.reduce((a,r)=>a+r.sec,0);
+ const selText=`<div class="selection">已选 ${cs.length} 条 · ${duration(sec)}</div>`;
+ if(tab==='pending'&&associationMode){
+  $('bottom').innerHTML=`${selText}<div class="associationButtons"><button onclick="cancelAssociation()">取消</button><button class="primary" ${cs.length?'':'disabled'} onclick="associate()">关联工单</button></div>`;
+ }else if(tab==='pending'){
+  const ready=cs.length&&cs.every(r=>r.order&&inScope(r));
+  $('bottom').innerHTML=`${selText}<div class="associationButtons"><button ${ready?'':'disabled'} onclick="unlink()">取消关联</button><button class="primary" ${ready?'':'disabled'} onclick="upload()">上传数据</button></div>`;
+ }else{
+  $('bottom').innerHTML='';
+ }
+}
+function rowHTML(r){
+ const labels={sending:'上传中',failed:'上传失败 · 已确认未入账',unknown:'上传结果待核查',done:'上传成功'};
+ let exception=r.state==='unknown'?`<div class="actions"><button onclick="checkState('${r.id}')">核查状态</button></div>`:r.state==='failed'?`<div class="actions"><button onclick="recover('${r.id}')">返回未上传处理</button></div>`:'';
+ return `<article class="episode" data-id="${r.id}"><div class="epmain">${tab==='pending'?`<input aria-label="选择${r.id}" type="checkbox" ${selectable(r)?'':'disabled'} ${selected.has(r.id)?'checked':''} onchange="toggle('${r.id}',this.checked)">`:''}<div class="epinfo"><div class="name">${r.id}</div><div class="meta">${r.time} · ${duration(r.sec)}</div>${labels[r.state]?`<span class="badge ${['failed','unknown'].includes(r.state)?'warn':''}">${labels[r.state]}</span>`:''}${r.state==='sending'?'<div class="progress"><span></span></div>':''}</div></div>${exception}</article>`;
+}
+function changeTab(v){tab=v;associationMode=false;selected.clear();render()}
+function refreshSelection(){
+ const data=visible();
+ document.querySelectorAll('#list .episode').forEach(el=>{
+  const row=rows.find(r=>r.id===el.dataset.id),input=el.querySelector('input[type="checkbox"]');
+  if(input&&row){input.checked=selected.has(row.id);input.disabled=!selectable(row)}
+ });
+ document.querySelectorAll('#list .group').forEach(el=>{
+  const groupRows=data.filter(r=>(r.order||'none')===el.dataset.group&&selectable(r));
+  const input=el.querySelector('.grouphead input');
+  if(!input)return;
+  const count=groupRows.filter(r=>selected.has(r.id)).length;
+  input.checked=groupRows.length>0&&count===groupRows.length;
+  input.indeterminate=count>0&&count<groupRows.length;
+  input.disabled=groupRows.length===0;
+ });
+ renderSelectionFooter();renderAudit();
+ if(typeof applyEditableBindings==='function')applyEditableBindings();
+}
+function acceptsSelection(rs){
+ const existing=chosen();
+ return !existing.length||rs.every(r=>!!r.order===!!existing[0].order);
+}
+function toggle(id,on){
+ const r=rows.find(r=>r.id===id);if(!r||!selectable(r))return;
+ if(on&&!acceptsSelection([r])){refreshSelection();return toast('未关联与已关联数据请分别选择')}
+ if(on){associationMode=!r.order;selected.add(id)}else{selected.delete(id);if(!selected.size)associationMode=!!sourceOrder}
+ refreshSelection();
+}
+function toggleGroup(k,on){
+ const rs=visible().filter(r=>(r.order||'none')===k&&selectable(r));
+ if(on&&!acceptsSelection(rs)){refreshSelection();return toast('未关联与已关联数据请分别选择')}
+ if(on&&rs.length)associationMode=!rs[0].order;
+ rs.forEach(r=>on?selected.add(r.id):selected.delete(r.id));
+ if(!selected.size)associationMode=!!sourceOrder;
+ refreshSelection();
+}
+function selectAll(){
+ let rs=visible().filter(selectable);
+ if(selected.size){const bound=!!chosen()[0].order;rs=rs.filter(r=>!!r.order===bound)}
+ else if(rs.some(r=>!r.order)&&rs.some(r=>r.order))return toast('未关联与已关联数据请分别按工单分组勾选');
+ const on=!rs.every(r=>selected.has(r.id));
+ if(on&&rs.length)associationMode=!rs[0].order;
+ rs.forEach(r=>on?selected.add(r.id):selected.delete(r.id));
+ if(!selected.size)associationMode=!!sourceOrder;
+ refreshSelection();
+}
+function toggleExpand(k){expanded.has(k)?expanded.delete(k):expanded.add(k);render()}
+function modal(title,body,label,action,danger=false,cancelLabel='取消'){
+ $('modal').classList.remove('orderPicker');$('toast').hidden=true;clearTimeout(window.toastTimer);
+ lastFocus=document.activeElement;confirmAction=action;
+ $('modal').innerHTML=`<h2 id="modalTitle">${title}</h2>${body}<div class="foot"><button id="cancelModal" onclick="closeModal()">${cancelLabel}</button>${label?`<button class="${danger?'danger':'primary'}" id="confirm" onclick="runConfirm()">${label}</button>`:''}</div>`;
+ $('overlay').hidden=false;$('modal').querySelector('button,input,select').focus();
+}
+function closeModal(){$('overlay').hidden=true;$('modal').classList.remove('orderPicker');confirmAction=null;if(lastFocus?.isConnected)lastFocus.focus()}
+function runConfirm(){const fn=confirmAction;if(fn)fn()}
+function toast(s){$('toast').textContent=s;$('toast').hidden=false;clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>$('toast').hidden=true,2400)}
+function targets(id){return id?rows.filter(r=>r.id===id):chosen()}
+function canSubmit(rs){return connected&&rs.length&&rs.every(r=>eligible(r)&&inScope(r)&&rows.includes(r))}
+function availableOrders(){
+ const latest=[...recent].at(-1);
+ return Object.keys(orders).filter(k=>orders[k].auth).sort((a,b)=>{
+  if(sourceOrder&&a===sourceOrder)return -1;if(sourceOrder&&b===sourceOrder)return 1;
+  if(a===latest)return -1;if(b===latest)return 1;
+  return (Date.parse(orders[b].dispatchedAt)||0)-(Date.parse(orders[a].dispatchedAt)||0)||orders[a].id.localeCompare(orders[b].id);
+ });
+}
+function orderDateRange(k){return (orders[k].startDate||'未设置')+' 至 '+(orders[k].endDate||'未设置')}
+function renderOrderOptions(){
+ if(!orderPicker)return;
+ const query=orderPicker.query.trim().toLocaleLowerCase();
+ const keys=availableOrders().filter(k=>!query||(orders[k].name+' '+orders[k].projectName+' '+orders[k].id).toLocaleLowerCase().includes(query));
+ $('orderOptions').innerHTML=keys.length?keys.map(k=>{
+  const disabled=!!sourceOrder&&k!==sourceOrder;
+  return `<label class="orderOption${disabled?' disabledOption':''}" data-order="${k}" ${disabled?'aria-disabled="true"':''}><span><strong><b data-order-name="${k}">${esc(orders[k].name)}</b> ${badge(k)}</strong><small class="projectName">${esc(orders[k].projectName)}</small><small class="workOrderDates" aria-label="工单起止日期">${orderDateRange(k)}</small></span><input type="radio" name="targetOrder" value="${k}" ${orderPicker.target===k?'checked':''} ${disabled?'disabled':''} onchange="setPickerTarget(this.value)"></label>`;
+ }).join(''):'<div class="pickerEmpty">未找到匹配工单<br><small>请尝试工单名称或编号</small></div>';
+ $('pickerCount').textContent=query?`搜索结果 ${keys.length} 个`:`共 ${keys.length} 个工单 · 最近一个置顶，其余按下发时间倒序`;
+ $('pickerSelected').textContent=orderPicker.target?'已选：'+orders[orderPicker.target].name:'请选择一个工单';
+ if(typeof applyEditableBindings==='function')applyEditableBindings();
+}
+function filterWorkOrders(query){orderPicker.query=query;renderOrderOptions();$('orderOptions').scrollTop=0}
+function setPickerTarget(k){if(!orders[k]?.auth||sourceOrder&&k!==sourceOrder)return;orderPicker.target=k;$('pickerSelected').textContent='已选：'+orders[k].name}
+function chooseOrder(rs,kind){
+ orderPicker={query:'',target:sourceOrder||null,rs,kind};
+ modal('选择工单',`<p class="pickerIntro">${sourceOrder?'当前激活工单置顶；仅来源工单 A 可选，其他工单已置灰。':'请选择当前账号可见、已下发的工单。确认后仅关联，不会立即上传。'}</p><label class="orderSearch"><span class="visuallyhidden">搜索工单名称或编号</span><input id="orderSearch" type="search" placeholder="搜索工单名称 / 编号" aria-label="搜索工单名称或编号" autocomplete="off" oninput="filterWorkOrders(this.value)"></label><div id="pickerCount" class="pickerCount" role="status"></div><div class="orderOptions" id="orderOptions" aria-label="可选工单列表"></div><div class="pickerSummary"><div id="pickerSelected" class="pickerSelected"></div><p>本次所选 ${rs.length} 条 · ${duration(rs.reduce((a,r)=>a+r.sec,0))}</p></div>`,'确定',()=>{
+  const k=orderPicker.target;
+  if(!k)return toast('请选择目标工单');
+  const plan=rs.map(r=>({r,from:r.order,to:r.order||k}));
+  if(!orders[k]?.auth||sourceOrder&&k!==sourceOrder||!validPlan(plan))return toast('工单权限或数据状态已变化，请返回检查');
+  if(kind==='associate')commit(plan,false);else confirmUpload(plan);
+ });
+ $('modal').classList.add('orderPicker');renderOrderOptions();
+}
+function summaries(plan){return [...new Set(plan.map(p=>p.to))].map(k=>{let sub=plan.filter(p=>p.to===k);return `<div class="summary"><strong><b data-order-name="${k}">${esc(orders[k].name)}</b> ${badge(k)}</strong><div class="small">${orders[k].id}</div><div class="row"><span>${sub.length} 条</span><span>${duration(sub.reduce((a,p)=>a+p.r.sec,0))}</span></div></div>`}).join('')}
+function validPlan(plan){return canSubmit(plan.map(p=>p.r))&&plan.every(p=>p.r.order===p.from&&orders[p.to]?.auth&&(!sourceOrder||p.to===sourceOrder))}
+function associate(id){const rs=targets(id);if(!canSubmit(rs)||rs.some(r=>r.order))return toast('请选择可操作的未关联数据');chooseOrder(rs,'associate')}
+function upload(id){
+ const rs=targets(id);if(!connected)return toast('请先连接设备');if(!canSubmit(rs))return toast('所选数据状态或来源工单不符合要求');
+ if(sourceOrder&&rs.some(r=>!r.order))return toast('请先关联所选数据，再创建上传任务');
+ if(rs.some(r=>!r.order))chooseOrder(rs,'upload');else confirmUpload(rs.map(r=>({r,from:r.order,to:r.order})));
+}
+function confirmUpload(plan){
+ modal('确认上传数据',summaries(plan)+`<p>合计 ${plan.length} 条 · ${duration(plan.reduce((a,p)=>a+p.r.sec,0))}</p><p>请确认数据与目标工单一致。确认后创建上传任务。</p>`,'确认上传',()=>commit(plan,true),false,'返回检查');
+}
+function commit(plan,createTask){
+ if(!validPlan(plan))return toast('设备连接、权限或数据状态已变化，请返回检查');
+ if(plan.some(p=>p.from!==p.to)&&$('failAssoc').checked){$('failAssoc').checked=false;closeModal();logEvent('关联失败，原数据及工单激活状态保留。');render();return toast('关联失败，请重试；激活状态保持不变')}
+ plan.forEach(p=>p.r.order=p.to);
+ diskReturnTo='device';
+ recent=new Set([plan.at(-1).to]);
+ if(sourceOrder){if(activeOrder===sourceOrder){activeOrder=null;stage='completed'}sourceOrder=null;logEvent('关联成功：A 自动结束激活并变为采集完成；后续可选择其他工单。')}
+ associationMode=false;
+ if(createTask&&$('failTask').checked){$('failTask').checked=false;closeModal();logEvent('工单关联保持不变，上传任务创建失败，可重试上传。');render();return toast('上传任务创建失败，关联保留，请重试')}
+ if(createTask){plan.forEach(p=>p.r.state='sending');tab='sending';logEvent('上传任务已创建，文件正在排队 / 上传。')}
+ associationMode=false;selected.clear();closeModal();render();toast(createTask?'已创建上传任务':'关联成功，已返回设备磁盘数据页');
+}
+function unlink(id){
+ const rs=targets(id);if(!canSubmit(rs)||rs.some(r=>!r.order))return toast('请选择已关联且可操作的数据');
+ const plan=rs.map(r=>({r,from:r.order,to:r.order}));
+ modal('取消关联工单？',summaries(plan)+'<p>仅取消所选数据的工单关联，原始文件保留；成功后移至未关联工单分组。</p>','确认取消关联',()=>{
+  if(!validPlan(plan))return toast('数据状态已变化，请刷新检查');
+  rs.forEach(r=>r.order=null);selected.clear();closeModal();render();toast(`已取消 ${rs.length} 条数据的关联`);
+ });
+}
+function removeOne(id){
+ let r=rows.find(r=>r.id===id);if(!r||!selectable(r))return toast('当前状态不允许删除');
+ modal('删除这条设备数据？',`<div class="summary"><strong>${r.id}</strong><p>采集时间：${r.time}<br>采集时长：${duration(r.sec)}<br>关联工单：${esc(orders[r.order]?.name||'未关联工单')}</p></div><div class="warning">将直接删除设备磁盘中的对应原始数据，删除后不可恢复。</div>`,'确认删除',()=>{
+  if(!connected||!selectable(r))return toast('设备连接或数据状态已变化');
+  rows=rows.filter(x=>x!==r);selected.delete(id);logs.unshift(`操作人 ID：117\nEpisode ID：${id}\n设备 SN：DAP922269A0075E8\n删除时间：${new Date().toLocaleString('zh-CN',{timeZone:'Asia/Shanghai'})}\n执行结果：成功（模拟）`);$('logs').textContent=logs.join('\n\n');closeModal();render();toast('已删除 1 条设备数据');
+ },true,'返回检查');
+}
+function recover(id){let r=rows.find(r=>r.id===id);if(r?.state==='failed'&&inScope(r)){r.state='pending';tab='pending';selected.clear();render()}}
+function checkState(id){let r=rows.find(r=>r.id===id);if(r?.state!=='unknown')return;modal('核查上传结果',`<p>${id} 的接收结果尚未明确，暂不能修改关联、删除或重复上传。</p><p class="small">下列按钮模拟系统查询结果。</p><div class="controls"><button onclick="resolve('${id}','failed')">确认未入账</button><button onclick="resolve('${id}','done')">确认上传成功</button><button onclick="closeModal();toast('暂未核查成功，维持操作锁定')">仍未知／查询失败</button></div>`,'',null)}
+function resolve(id,state){let r=rows.find(r=>r.id===id);r.state=state;tab=state==='done'?'done':'sending';closeModal();render()}
+function finish(id){let r=rows.find(r=>r.id===id);if(r?.state==='sending'){r.state='done';tab='done';selected.clear();render()}}
+function finishAll(){rows.filter(r=>r.state==='sending').forEach(r=>r.state='done');tab='done';selected.clear();render()}
+document.addEventListener('keydown',e=>{
+ if($('overlay').hidden)return;
+ if(e.key==='Escape')closeModal();
+ if(e.key==='Tab'){let fs=[...$('modal').querySelectorAll('button,input,select')].filter(x=>!x.disabled),first=fs[0],last=fs.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}
+});
+scenario('device');
+</script><script>// Offline, editable text configuration. UI interactions use the same saved labels.
+const initialPrototypeConfig=JSON.parse(document.getElementById('prototype-config').textContent);
+const originalOrderNames=Object.fromEntries(Object.entries(orders).map(([key,value])=>[key,value.name]));
+let prototypeConfig=structuredClone(initialPrototypeConfig),editing=false;
+try{const saved=JSON.parse(localStorage.getItem(initialPrototypeConfig.storageKey));if(saved?.version===initialPrototypeConfig.version)prototypeConfig={...prototypeConfig,...saved}}catch{}
+prototypeConfig.copy||={};prototypeConfig.names||={};
+function syncOrderNames(){Object.entries(prototypeConfig.names).forEach(([k,name])=>{if(orders[k]&&typeof name==='string')orders[k].name=name})}
+syncOrderNames();
+function persistPrototype(){
+ try{localStorage.setItem(initialPrototypeConfig.storageKey,JSON.stringify(prototypeConfig));$('editStatus').textContent='文案已自动保存 · 可导出 HTML 分享'}
+ catch{$('editStatus').textContent='文案已修改，请导出 HTML 保存'}
+}
+function renderNameEditor(){
+ $('orderEditor').innerHTML=Object.entries(orders).filter(([,o])=>o.auth).map(([k,o])=>`<label class="nameEditor">工单 ${k}<input aria-label="工单${k}名称" data-name-field="${k}" value="${esc(o.name)}"></label>`).join('');
+}
+function applyEditableBindings(){
+ const scope=document.querySelector('.phone');
+ const targets=scope.querySelectorAll('[data-order-name],h2,button,.stateChip,.notice,.taskSteps li,.orderFacts span,.orderFacts b,.compact p,.orderBadge,.top strong,.dialog p,.dialog small,.deviceScreen strong,.deviceScreen b,.deviceScreen small,.deviceScreen p');
+ targets.forEach(el=>{
+  if(el.closest('[hidden]')||el.children.length&&!el.hasAttribute('data-order-name'))return;
+  const orderKey=el.dataset.orderName;
+  const original=el.dataset.editOriginal??el.textContent.trim();
+  if(!original||['‹','⌃','⌄'].includes(original))return;
+  if(!el.hasAttribute('data-edit-original'))el.dataset.editOriginal=original;
+  const key=orderKey?'order:'+orderKey:'text:'+original;
+  el.dataset.editKey=key;
+  const value=orderKey?orders[orderKey]?.name:prototypeConfig.copy[key];
+  if(value!==undefined&&el.textContent!==value)el.textContent=value;
+  el.contentEditable=editing&&!el.disabled?'true':'false';
+  if(editing&&!el.disabled)el.setAttribute('spellcheck','false');
+ });
+ document.querySelector('.phone').classList.toggle('editing',editing);
+ $('editToggle').textContent=editing?'交互演示':'编辑文案';
+ $('editToggle').setAttribute('aria-pressed',String(editing));
+}
+const baseRender=render,baseModal=modal;
+render=function(){baseRender();applyEditableBindings()};
+modal=function(...args){baseModal(...args);applyEditableBindings()};
+function storeEditedElement(el){
+ if(!el?.dataset.editKey)return;
+ const value=el.textContent.replace(/\n/g,' ').trim();
+ if(!value)return;
+ if(el.dataset.editKey.startsWith('order:')){const k=el.dataset.orderName;prototypeConfig.names[k]=value;orders[k].name=value}
+ else prototypeConfig.copy[el.dataset.editKey]=value;
+ persistPrototype();
+}
+function toggleEdit(){
+ if(editing)storeEditedElement(document.activeElement);
+ editing=!editing;renderNameEditor();
+ // Render the current page and keep a selection modal open, if present.
+ render();applyEditableBindings();
+ $('editStatus').textContent=editing?'编辑模式 · 点击手机页面虚线文字即可修改':'交互模式 · 文案已保存，可以点击演示';
+}
+document.querySelector('.phone').addEventListener('click',e=>{
+ if(!editing)return;
+ e.stopPropagation();e.stopImmediatePropagation();
+ if(!e.target.closest('[contenteditable="true"]'))e.preventDefault();
+},true);
+document.querySelector('.phone').addEventListener('change',e=>{if(editing){e.stopImmediatePropagation();e.preventDefault()}},true);
+document.querySelector('.phone').addEventListener('keydown',e=>{
+ if(!editing)return;
+ e.stopPropagation();
+ if(e.key==='Enter'){e.preventDefault();e.target.blur()}
+},true);
+document.querySelector('.phone').addEventListener('input',e=>{if(editing)storeEditedElement(e.target.closest('[data-edit-key]'))});
+document.querySelector('.phone').addEventListener('focusout',e=>{if(editing)storeEditedElement(e.target.closest('[data-edit-key]'))});
+document.querySelector('.phone').addEventListener('paste',e=>{
+ if(!editing||!e.target.closest('[contenteditable="true"]'))return;
+ e.preventDefault();document.execCommand('insertText',false,e.clipboardData.getData('text/plain'));
+});
+$('orderEditor').addEventListener('change',e=>{
+ const k=e.target.dataset.nameField,value=e.target.value.trim();if(!k||!value)return;
+ prototypeConfig.names[k]=value;orders[k].name=value;persistPrototype();render();
+});
+function resetCopy(){
+ prototypeConfig.copy={};prototypeConfig.names={};Object.entries(originalOrderNames).forEach(([k,name])=>orders[k].name=name);
+ editing=false;persistPrototype();closeModal();renderNameEditor();render();
+ $('editStatus').textContent='已还原初始文案';
+}
+function exportPrototype(){
+ storeEditedElement(document.activeElement);
+ const doc=document.documentElement.cloneNode(true);
+ const exported={...prototypeConfig,storageKey:'datahub-v19-'+Date.now()};
+ doc.querySelector('#prototype-config').textContent=JSON.stringify(exported).replace(/</g,'\\u003c');
+ doc.querySelectorAll('[contenteditable]').forEach(el=>el.setAttribute('contenteditable','false'));
+ doc.querySelector('.phone').classList.remove('editing');
+ const blob=new Blob(['<!doctype html>\n'+doc.outerHTML],{type:'text/html;charset=utf-8'});
+ const url=URL.createObjectURL(blob),link=document.createElement('a');
+ link.href=url;link.download='DataHub_APP_可编辑原型_'+new Date().toISOString().slice(0,10)+'.html';link.click();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+ $('editStatus').textContent='已导出 HTML · 修改的文案已包含在文件内';
+}
+renderNameEditor();render();
+</script></body></html>
